@@ -24,14 +24,23 @@ void	sa(node **head)
 }
 void ra(node **head)
 {
-	node *tmp ;
-	node *first;
-	*head = (*head)->next;
-	first->next = NULL;
-	tmp = *head;
-	while(tmp->next)
-		tmp = tmp->next;
-	tmp ->next = first;
-	
+    node *tmp;
+    node *first;
 
+    if (!head || !*head || !(*head)->next)
+        return;
+
+    first = *head;
+    tmp = *head;
+
+    *head = (*head)->next;
+    (*head)->prev = NULL;
+
+    first->next = NULL;
+
+    while (tmp->next)
+        tmp = tmp->next;
+
+    tmp->next = first;
+    first->prev = tmp;
 }

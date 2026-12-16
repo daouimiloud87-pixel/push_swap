@@ -23,16 +23,35 @@ int is_valid_flag(char *str)
     return (0);
 }
 
+int is_valid_number(char *str)
+{
+    int i;
+
+    i = 0;
+    if (str[i] == '-' || str[i] == '+')
+        i++;
+    if (str[i] == '\0')
+        return (0);
+    while (str[i])
+    {
+        if (str[i] < '0' || str[i] > '9')
+            return (0);
+        i++;
+    }
+    return (1);
+}
+
+
 int main(int ac, char **av)
 {
     int i = 1;
     while(i < ac)
     {
-        if(is_valid_flag(av[i]))
+        if(is_valid_number(av[i]))
             printf("%s is valide\n",av[i]);
         else
         {
-             printf("%s is not flag\n",av[i]);
+             printf("%s is not valid\n",av[i]);
              return(1);
         }
         i++;

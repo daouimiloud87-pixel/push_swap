@@ -19,5 +19,6 @@ node *create_node(int number);
 void	print_list(node *head);
 void	print_list_reversed(node *head);
 void sa(node **head);
+void ra(node **head);
 
 #endif
