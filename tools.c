@@ -1,77 +1,49 @@
-#include "tests.h"
+#include "push_swap.h"
 
-node *create_node(int number)
+void	free_split(char **tab)
 {
-	static int index = 0;
-	node *new_node = (node *)malloc(sizeof(node));
-	if (new_node == NULL)
+	int	i;
+
+	if (!tab)
+		return ;
+	i = 0;
+	while (tab[i])
 	{
-		return NULL;
+		free(tab[i]);
+		i++;
 	}
-	new_node->number = number;
-	new_node->index = index;
-	new_node->target_index;
-	new_node->next = NULL;
-	new_node->prev = NULL;
-	index++;
-	return new_node;
+	free(tab);
 }
 
-void	print_list(node *head)
+int	parse_arg(char *arg, node **a)
 {
-	node *current = head;
-	while (current != NULL)
-	{
-		printf("Node number: %d, Index: %d\n", current->number, current->index);
-		current = current->next;
-	}
-	return;
-}
+	char	**nums;
+	int		j;
+	long	n;
 
-void	print_list_reversed(node *head)
-{
-	node *current = head;
-	while (current->next != NULL)
+	nums = ft_split(arg, ' ');
+	if (!nums || !nums[0])
 	{
-		current = current->next;
+		free_split(nums);
+		return (0);
 	}
-
-	while (current != NULL)
+	j = 0;
+	while (nums[j])
 	{
-		printf("Node number: %d, Index: %d\n", current->number, current->index);
-		current = current->prev;
+		if (!is_valid_number(nums[j], a))
+		{
+			free_split(nums);
+			return (0);
+		}
+		n = atol(nums[j]);
+		if (n > 2147483647 || n < -2147483648 || error_duplicate(*a, (int)n))
+		{
+			free_split(nums);
+			free_errors(a);
+		}
+		link_nodes(a, create_node(n));
+		j++;
 	}
-	return;
-}
-
-void *iterate_list(node *head)
-{
-	node *current = head;
-	while (current->next != NULL)
-	{
-		current = current->next;
-	}
-	return current;
-}
-
-void link_nodes(node **node1, node *node2)
-{
-	if(node1 == NULL)
-	{
-		return;
-	}
-	if (*node1 == NULL && node2 == NULL)
-	{
-		return;
-	}
-	else if(*node1 == NULL && node2 != NULL)
-	{
-		*node1 = node2;
-	}
-	else if(*node1 != NULL && node2 != NULL)
-	{
-		node *target = iterate_list(*node1);
-		target->next = node2;
-		node2->prev = target;
-	}
+	free_split(nums);
+	return (1);
 }
