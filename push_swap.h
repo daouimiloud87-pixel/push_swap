@@ -77,5 +77,9 @@ void    assign_index(node *stack);
 void	push_chunks(node **a, node **b, int size);
 int len_node(node *head);
 
+//------------------------Complexity----------------------
+
+int find_max_index(node *b);
+
 
 #endif

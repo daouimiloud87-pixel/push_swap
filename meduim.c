@@ -137,28 +137,28 @@ void move_max_to_a(node **a, node **b)
         pa(a, b);
     }
 }
-int main(int argc, char **argv)
-{
+// int main(int argc, char **argv)
+// {
 
-	node *head = NULL;
-    	node *heada = NULL;
+// 	node *head = NULL;
+//     	node *heada = NULL;
 
-	int i = 1;
-	while (i < argc)
-	{
-		node *new_node = create_node(atoi(argv[i]));
-		link_nodes(&head, new_node);
-		i++;
-	}
+// 	int i = 1;
+// 	while (i < argc)
+// 	{
+// 		node *new_node = create_node(atoi(argv[i]));
+// 		link_nodes(&head, new_node);
+// 		i++;
+// 	}
 
-	print_list(head);
-	printf("\n");
-	assign_index(head);
-    print_list(head);
-    push_chunks(&head,&heada,argc - 1);
-    print_list(heada);
-    move_max_to_a(&head, &heada);
-        print_list(head);
+// 	print_list(head);
+// 	printf("\n");
+// 	assign_index(head);
+//     print_list(head);
+//     push_chunks(&head,&heada,argc - 1);
+//     print_list(heada);
+//     move_max_to_a(&head, &heada);
+//         print_list(head);
 
-	return 0;
-}
+// 	return 0;
+// }
